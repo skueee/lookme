@@ -7,12 +7,41 @@
     font-display: swap;
 }
 
+.text-regular {
+    font-family: "Google Sans Flex";
+    font-weight: 400;
+    font-stretch: 100%;
+}
+
+.text-bold {
+    font-family: "Google Sans Flex";
+    font-weight: 600;
+    font-stretch: 100%;
+}
+
+.text-bold-long {
+    font-family: "Google Sans Flex";
+    font-weight: 600;
+    font-stretch: 120%;
+}
+
+.text-title {
+    font-family: "Google Sans Flex";
+    font-weight: 1000;
+    font-stretch: 151%;
+}
+
 @font-face {
     font-family: "Google Sans Code";
     src: url('../fonts/Google_Sans_Code.woff2') format('woff2');
     font-weight: 300 800;
     font-style: normal;
     font-display: swap;
+}
+
+.text-mono {
+    font-family: "Google Sans Code";
+    font-weight: 333;
 }
 
 .tabbar {
