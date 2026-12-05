@@ -18,7 +18,7 @@
     "scripting"
   ],
   "web_accessible_resources": [{
-    "resources": ["src/tabs/*"],
+    "resources": ["src/tabs/*","fonts/*"],
     "matches": ["<all_urls>"]
   }],
   "action" : {
