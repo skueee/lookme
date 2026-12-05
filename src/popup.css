@@ -6,9 +6,11 @@
     border-bottom-right-radius: 20px;
     padding: 10px;
     padding-left: 15px;
+    margin: auto 0;
     background-color: #000000;
     overflow: hidden;
     width: max-content;
+    height: max-content;
 }
 
 .tab-btn {
@@ -33,8 +35,8 @@
 }
 
 #content-container {
-    width: 600px;
-    height: 400px;
+    width: 400px;
+    height: 500px;
     box-sizing: border-box;
     overflow-y: auto;
     padding: 10px;
