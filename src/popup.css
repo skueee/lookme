@@ -35,10 +35,22 @@
     border-top-right-radius: 5px;
     border-bottom-right-radius: 5px;
     border: 0px;
-    font-size: 1.5rem;
     padding: 5px;
     padding-left: 20px;
     padding-right: 20px;
+
+    font-size: 1.5rem;
+    font-family: "Google Sans Flex";
+    font-width: 110%;
+    font-weight: 550;
+
+    transition:
+        font-weight 0.1s ease-out,
+        font-width 0.1s ease-out
+}
+
+.tab-btn:hover {
+    font-weight: 1000;
 }
 
 .tab-btn-end {
@@ -49,6 +61,11 @@
 .tab-btn-start {
     border-top-right-radius: 10px;
     border-top-left-radius: 10px;
+}
+
+.active {
+    font-width: 151%;
+    font-weight: 1000;
 }
 
 #content-container {
