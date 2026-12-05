@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             };
         } catch (e) {
             return {
-                url: tab.url || "",
+                url: new URL(tab.url) || null,
                 html: "Unable to retrieve page HTML due to browser restrictions."
             };
         }
@@ -68,5 +68,5 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     });
 
-    loadTab("whois");
+    loadTab("rdap");
 });
