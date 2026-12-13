@@ -2,6 +2,7 @@ export function init(container, pageData) {
   rdap = RDAPQuery(pageData.url)
 
   const events = parseEvents(rdap.registrar)
+  const entities = parseEntities(rdap.registrar)
 }
 
 async function RDAPQuery(url) {
@@ -84,4 +85,87 @@ function parseEvents(content) {
   }
 
   return response
+}
+
+/**
+ * Gets the entities from a RDAP response
+ *
+ * @param {any} content - a RDAP response (do not send the registry + registrar pls)
+ * @returns {Array} The entities
+ */
+function parseEntities(entities) {
+  let response = []
+
+  for (const entity of content.entities) {
+    response.push({
+      handle: entity.handle ?? null,
+      roles: entity.roles ?? [],
+      fields: parseVcard(entity.vcardArray),
+    });
+  }
+
+  return response
+}
+
+function parseVcards(vcardArray) {
+  const TARGET_FIELDS = new Set([
+    "fn",
+    "email",
+    "contact-uri",
+    "org",
+    "tel",
+    "url",
+  ]);
+
+  const contact = {
+    fn: null,
+    email: null,
+    contactUri: null,
+    org: null,
+    tel: null,
+    url: null,
+  };
+
+  if (!Array.isArray(vcardArray) || vcardArray.length < 2) {
+    return contact;
+  }
+
+  const properties = vcardArray[1];
+  if (!Array.isArray(properties)) {
+    return contact;
+  }
+
+  for (const prop of properties) {
+    if (!Array.isArray(prop) || prop.length < 4) continue;
+
+    const [rawName, params, , rawValue] = prop;
+    const name = String(rawName).toLowerCase();
+
+    if (!TARGET_FIELDS.has(name)) continue;
+
+    let value = rawValue;
+    if (name === "tel" && typeof value === "string") {
+      value = value.replace(/^tel:/i, "");
+    }
+
+    if (contact[name] === null) {
+      contact[name] = value;
+    } else if (Array.isArray(contact[name])) {
+      contact[name].push(value);
+    } else {
+      contact[name] = [contact[name], value];
+    }
+
+    if (
+      name !== "contact-uri" &&
+      params &&
+      typeof params === "object" &&
+      params["contact-uri"] &&
+      !contact["contact-uri"]
+    ) {
+      contact["contactUri"] = params["contact-uri"];
+    }
+  }
+
+  return contact;
 }
