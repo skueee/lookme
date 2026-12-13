@@ -1,5 +1,5 @@
-export function init(container, pageData) {
-  rdap = RDAPQuery(pageData.url)
+export async function init(container, pageData) {
+  const rdap = await RDAPQuery(pageData.url)
 
   const events = parseEvents(rdap.registrar)
   const entities = parseEntities(rdap.registrar)
@@ -64,17 +64,19 @@ async function RDAPQuery(url) {
  * Gets the events from a RDAP response
  *
  * @param {any} content - a RDAP response (do not send the registry + registrar pls)
- * @returns {Array} The events
+ * @returns {Array<{ event: string | undefined, date: string }>} The events
  */
 function parseEvents(content) {
-  events = content.events
-  response = []
+  const events = Array.isArray(content?.events) ? content.events : [];
+  let response = []
 
-  for (i in events) {
+  for (const i of events) {
+    if (!i?.eventDate) continue;
+
     const date = new Date(i.eventDate)
     const formattedDate = new Intl.DateTimeFormat(undefined, {
       year: "numeric",
-      month: "short",
+      month: "numeric",
       day: "numeric",
     }).format(date)
 
@@ -93,14 +95,14 @@ function parseEvents(content) {
  * @param {any} content - a RDAP response (do not send the registry + registrar pls)
  * @returns {Array} The entities
  */
-function parseEntities(entities) {
+function parseEntities(content) {
   let response = []
 
   for (const entity of content.entities) {
     response.push({
       handle: entity.handle ?? null,
       roles: entity.roles ?? [],
-      fields: parseVcard(entity.vcardArray),
+      fields: parseVcards(entity.vcardArray),
     });
   }
 

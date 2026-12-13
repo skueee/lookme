@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             });
 
             return {
-                url: tab.url || "",
+                url: new URL(tab.url) || "",
                 html: results?.[0]?.result || ""
             };
         } catch (e) {
