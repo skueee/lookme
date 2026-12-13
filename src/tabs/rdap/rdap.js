@@ -1,22 +1,22 @@
 export async function init(container, pageData) {
-  const rdap = await RDAPQuery(pageData.url)
+  const rdap = await RDAPQuery(pageData.url);
 
-  const events = parseEvents(rdap.registrar)
-  const entities = parseEntities(rdap.registrar)
+  const events = parseEvents(rdap.registrar);
+  const entities = parseEntities(rdap.registrar);
 
-  const html = createHtml(events, entities)
+  const html = createHtml(events, entities);
 
   const div = await container.querySelector("#content-container");
   div.innerHTML = html;
 }
 
 async function RDAPQuery(url) {
-  const hostname = url.hostname
-  const parts = hostname.split('.');
-  const apexDomain = parts.length > 2 ? parts.slice(-2).join('.') : hostname;
+  const hostname = url.hostname;
+  const parts = hostname.split(".");
+  const apexDomain = parts.length > 2 ? parts.slice(-2).join(".") : hostname;
   const tld = parts[parts.length - 1].toLowerCase();
 
-  const bootstrapRes = await fetch('https://data.iana.org/rdap/dns.json');
+  const bootstrapRes = await fetch("https://data.iana.org/rdap/dns.json");
   const bootstrap = await bootstrapRes.json();
 
   let rdapBaseUrl = null;
@@ -31,38 +31,37 @@ async function RDAPQuery(url) {
     throw new Error(`No RDAP server found for .${tld}`);
   }
 
-  const cleanBase = rdapBaseUrl.replace(/\/$/, '');
+  const cleanBase = rdapBaseUrl.replace(/\/$/, "");
   const registryRes = await fetch(`${cleanBase}/domain/${apexDomain}`);
 
   const registry = await registryRes.json();
 
-
   // look up registrar
 
-  let self = ""
-  let registrarLink = ""
+  let self = "";
+  let registrarLink = "";
   for (let i of registry.links) {
     if (i.rel == "self") {
-      self = i.href
+      self = i.href;
     }
     if (i.rel == "related" && i.type == "application/rdap+json") {
-      registrarLink = i.href
+      registrarLink = i.href;
     }
 
     if (self != "" && registrarLink != "") {
-      break
+      break;
     }
   }
 
   if (registrarLink == self) {
-    return { registry, registrar: null }
+    return { registry, registrar: null };
   }
 
   const registrarRes = await fetch(registrarLink);
 
   const registrar = await registrarRes.json();
 
-  return { registry, registrar }
+  return { registry, registrar };
 }
 
 /**
@@ -73,25 +72,25 @@ async function RDAPQuery(url) {
  */
 function parseEvents(content) {
   const events = Array.isArray(content?.events) ? content.events : [];
-  let response = []
+  let response = [];
 
   for (const i of events) {
     if (!i?.eventDate) continue;
 
-    const date = new Date(i.eventDate)
+    const date = new Date(i.eventDate);
     const formattedDate = new Intl.DateTimeFormat(undefined, {
       year: "numeric",
       month: "numeric",
       day: "numeric",
-    }).format(date)
+    }).format(date);
 
     response.push({
-      "event": i.eventAction,
-      "date": formattedDate
-    })
+      event: i.eventAction,
+      date: formattedDate,
+    });
   }
 
-  return response
+  return response;
 }
 
 /**
@@ -101,7 +100,7 @@ function parseEvents(content) {
  * @returns {Array} The entities
  */
 function parseEntities(content) {
-  let response = []
+  let response = [];
 
   for (const entity of content.entities) {
     response.push({
@@ -111,7 +110,7 @@ function parseEntities(content) {
     });
   }
 
-  return response
+  return response;
 }
 
 function parseVcards(vcardArray) {
@@ -199,31 +198,37 @@ function createEventsHTML(events) {
   if (events.length < 1) {
     return `
       <p style="margin: 5;" class="text-bold">No events found</p>
-    `
+    `;
   }
 
   return `
     <ul style="margin: 5px; padding: 0; list-style: none;">
-      ${events.map((event) => `
+      ${events
+        .map(
+          (event) => `
         <li style="display: flex; justify-content: space-between;">
           <p style="margin: 0;" class="text-bold">${event.event}</p>
           <p style="margin: 0;" class="text-regular">${event.date}</p>
         </li>
-      `).join("")}
+      `,
+        )
+        .join("")}
     </ul>
-    `.trim()
+    `.trim();
 }
 
 function createEntitiesHTML(entities) {
   if (entities.length < 1) {
     return `
       <p style="margin: 5;" class="text-bold">No entities found</p>
-    `
+    `;
   }
 
   return `
     <ul style="margin: 5px; padding: 0; list-style: none;">
-      ${entities.map((entity) => `
+      ${entities
+        .map(
+          (entity) => `
         <details open>
           <summary class="text-bold">${entity.fields.fn}</summary>
           <div class="content" style="padding: 0 25px;">
@@ -242,7 +247,9 @@ function createEntitiesHTML(entities) {
             </ul>
           </div>
         </details>
-      `).join("")}
+      `,
+        )
+        .join("")}
     </ul>
-    `.trim()
+    `.trim();
 }
