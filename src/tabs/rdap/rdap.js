@@ -3,6 +3,11 @@ export async function init(container, pageData) {
 
   const events = parseEvents(rdap.registrar)
   const entities = parseEntities(rdap.registrar)
+
+  const html = createHtml(events, entities)
+
+  const div = await container.querySelector("#content-container");
+  div.innerHTML = html;
 }
 
 async function RDAPQuery(url) {
@@ -170,4 +175,74 @@ function parseVcards(vcardArray) {
   }
 
   return contact;
+}
+
+function createHtml(events = [], entities = []) {
+  return `
+    <details class="section-box" open>
+      <summary class="text-bold" style="font-size: 1.3rem">Events</summary>
+      <div class="content" style="padding: 0 25px;">
+        ${createEventsHTML(events)}
+      </div>
+    </details>
+
+    <details class="section-box" open>
+      <summary class="text-bold" style="font-size: 1.3rem">Entities</summary>
+      <div class="content" style="padding: 0 25px;">
+        ${createEntitiesHTML(entities)}
+      </div>
+    </details>
+  `.trim();
+}
+
+function createEventsHTML(events) {
+  if (events.length < 1) {
+    return `
+      <p style="margin: 5;" class="text-bold">No events found</p>
+    `
+  }
+
+  return `
+    <ul style="margin: 5px; padding: 0; list-style: none;">
+      ${events.map((event) => `
+        <li style="display: flex; justify-content: space-between;">
+          <p style="margin: 0;" class="text-bold">${event.event}</p>
+          <p style="margin: 0;" class="text-regular">${event.date}</p>
+        </li>
+      `).join("")}
+    </ul>
+    `.trim()
+}
+
+function createEntitiesHTML(entities) {
+  if (entities.length < 1) {
+    return `
+      <p style="margin: 5;" class="text-bold">No entities found</p>
+    `
+  }
+
+  return `
+    <ul style="margin: 5px; padding: 0; list-style: none;">
+      ${entities.map((entity) => `
+        <details open>
+          <summary class="text-bold">${entity.fields.fn}</summary>
+          <div class="content" style="padding: 0 25px;">
+            <ul style="margin: 4px 0; padding-left: 16px;">
+            ${Object.entries(entity.fields || {})
+              .map(([key, value]) => {
+                const displayValue =
+                  value === null || value === undefined
+                    ? ""
+                    : typeof value === "object"
+                      ? JSON.stringify(value)
+                      : value;
+                return `<li><span class="text-bold">${key}</span>: ${displayValue}</li>`;
+              })
+              .join("")}
+            </ul>
+          </div>
+        </details>
+      `).join("")}
+    </ul>
+    `.trim()
 }
