@@ -1,7 +1,7 @@
 export function init(container, pageData) {
   rdap = RDAPQuery(pageData.url)
 
-
+  const events = parseEvents(rdap.registrar)
 }
 
 async function RDAPQuery(url) {
@@ -57,4 +57,31 @@ async function RDAPQuery(url) {
   const registrar = await registrarRes.json();
 
   return { registry, registrar }
+}
+
+/**
+ * Gets the events from a RDAP response
+ *
+ * @param {any} content - a RDAP response (do not send the registry + registrar pls)
+ * @returns {Array} The events
+ */
+function parseEvents(content) {
+  events = content.events
+  response = []
+
+  for (i in events) {
+    const date = new Date(i.eventDate)
+    const formattedDate = new Intl.DateTimeFormat(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    }).format(date)
+
+    response.push({
+      "event": i.eventAction,
+      "date": formattedDate
+    })
+  }
+
+  return response
 }
