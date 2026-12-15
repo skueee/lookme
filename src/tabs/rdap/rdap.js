@@ -1,8 +1,8 @@
 export async function init(container, pageData) {
-  let html = ""
+  let html = "";
   try {
     const rdap = await RDAPQuery(pageData.url);
-    console.log(rdap)
+    console.log(rdap);
 
     const events = parseEvents(rdap.registrar);
     const entities = parseEntities(rdap.registrar);
@@ -11,7 +11,7 @@ export async function init(container, pageData) {
   } catch {
     html = `
       <p class="text-bold">Cannot find RDAP infos</p>
-      `
+      `;
   }
 
   const div = await container.querySelector("#content-container");

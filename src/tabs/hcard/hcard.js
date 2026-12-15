@@ -1,21 +1,21 @@
 export async function init(container, pageData) {
   const div = await container.querySelector("#content-container");
 
-  const cards = parseHCards(pageData)
-  const card = selectRepresentativeCard(cards, pageData.url)
+  const cards = parseHCards(pageData);
+  const card = selectRepresentativeCard(cards, pageData.url);
 
   if (card == null) {
     div.innerHTML = `<p class="text-bold">Cannot find an HCard</p>`;
-    return
+    return;
   }
 
-  div.innerHTML = createHtml(card)
+  div.innerHTML = createHtml(card);
 }
 
 function parseHCards(pageData) {
   const doc = new DOMParser().parseFromString(pageData.html, "text/html");
   return Array.from(doc.querySelectorAll(".h-card")).map((el) =>
-    parseHCardElement(el, pageData.url)
+    parseHCardElement(el, pageData.url),
   );
 }
 
@@ -65,7 +65,7 @@ function parseHCardElement(cardEl, baseUrl) {
   const isInsideNestedHCard = (el, rootCard) => {
     const parentCard = el.parentElement?.closest(".h-card");
     return Boolean(parentCard && parentCard !== rootCard);
-  }
+  };
 
   const pushVal = (key, val) => {
     if (val === null || val === undefined || val === "") return;
@@ -95,7 +95,10 @@ function parseHCardElement(cardEl, baseUrl) {
       pushVal("name", cardEl.getAttribute("alt").trim());
     } else if (cardEl.children.length === 1) {
       const onlyChild = cardEl.firstElementChild;
-      if (onlyChild?.tagName === "IMG" && onlyChild.getAttribute("alt")?.trim()) {
+      if (
+        onlyChild?.tagName === "IMG" &&
+        onlyChild.getAttribute("alt")?.trim()
+      ) {
         pushVal("name", onlyChild.getAttribute("alt").trim());
       }
     }
@@ -122,7 +125,9 @@ function selectRepresentativeCard(cards, url) {
   if (!cards.length) return null;
   const targetUrl = resolveUrl(url, url);
   const toUrlList = (val) =>
-    (Array.isArray(val) ? val : val ? [val] : []).map((u) => resolveUrl(u, url));
+    (Array.isArray(val) ? val : val ? [val] : []).map((u) =>
+      resolveUrl(u, url),
+    );
 
   if (targetUrl) {
     const direct = cards.find((card) => {
@@ -138,12 +143,14 @@ function selectRepresentativeCard(cards, url) {
 }
 
 function createHtml(card) {
-  return Object.entries(card).map(
-    ([key, value]) => `
+  return Object.entries(card)
+    .map(
+      ([key, value]) => `
       <div>
         <dt class="text-bold">${key}</dt>
         <dd class="text-regular">${value}</dd>
       </div>
-    `
-  ).join("")
+    `,
+    )
+    .join("");
 }
