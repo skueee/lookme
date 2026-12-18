@@ -2,7 +2,6 @@ export async function init(container, pageData) {
   let html = "";
   try {
     const rdap = await RDAPQuery(pageData.url);
-    console.log(rdap);
 
     const events = parseEvents(rdap.registrar);
     const entities = parseEntities(rdap.registrar);
