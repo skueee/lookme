@@ -1,6 +1,12 @@
 export async function init(container, pageData) {
+  let html = ``
+
   const links = parseLinks(pageData);
-  const html = createHtml(links);
+  if (links.length < 1) {
+    html = `<p class="text-bold">No rel=me link has been found</p>`
+  } else {
+    const html = createHtml(links);
+  }
 
   const div = await container.querySelector("#content-container");
   div.innerHTML = html;
