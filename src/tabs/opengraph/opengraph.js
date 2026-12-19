@@ -4,7 +4,7 @@ export async function init(container, pageData, i18n) {
 
   const propsList = makePropsList(i18n)
   const opengraph = parseOpengraph(pageData, propsList)
-  if (opengraph.length < 1) {
+  if (Object.keys(opengraph).length < 1) {
     html = `<p class="text-bold">${i18n.getMessage("opengraphNotFound")}</p>`;
   } else {
     html = createHtml(opengraph)
