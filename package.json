@@ -1,5 +1,5 @@
 {
-  "name": "whois-plus",
+  "name": "lookme",
   "version": "1.0.0",
   "description": "A browser extension to get infos about the current page, like the whois, p-cards, webmentions...",
   "license": "MIT",
