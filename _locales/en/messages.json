@@ -42,5 +42,32 @@
 
   "opengraph": {
     "message": "opengraph"
+  },
+  "opengraphNotFound": {
+    "message": "No Opengraph data found"
+  },
+  "opengraphPropsTitle": {
+    "message": "Title"
+  },
+  "opengraphPropsType": {
+    "message": "Type"
+  },
+  "opengraphPropsImage": {
+    "message": "Image URL"
+  },
+  "opengraphPropsURL": {
+    "message": "URL"
+  },
+  "opengraphPropsDescription": {
+    "message": "Description"
+  },
+  "opengraphPropsSiteName": {
+    "message": "Site Name"
+  },
+  "opengraphPropsVideo": {
+    "message": "Video URL"
+  },
+  "opengraphPropsArticleAuthor": {
+    "message": "Author"
   }
 }

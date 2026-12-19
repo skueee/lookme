@@ -1,5 +1,57 @@
 export async function init(container, pageData, i18n) {
   let html = "";
   const div = await container.querySelector("#content-container");
+
+  const propsList = makePropsList(i18n)
+  const opengraph = parseOpengraph(pageData, propsList)
+  if (opengraph.length < 1) {
+    html = `<p class="text-bold">${i18n.getMessage("opengraphNotFound")}</p>`;
+  } else {
+    html = createHtml(opengraph)
+  }
+
   div.innerHTML = html;
+}
+
+function makePropsList(i18n) {
+  return {
+    "og:title": i18n.getMessage("opengraphPropsTitle"),
+    "og:type": i18n.getMessage("opengraphPropsType"),
+    "og:image": i18n.getMessage("opengraphPropsImage"),
+    "og:url": i18n.getMessage("opengraphPropsURL"),
+    "og:description": i18n.getMessage("opengraphPropsDescription"),
+    "og:site_name": i18n.getMessage("opengraphPropsSiteName"),
+    "og:video": i18n.getMessage("opengraphPropsVideo"),
+    "og:article:author": i18n.getMessage("opengraphPropsArticleAuthor"),
+  }
+}
+
+function parseOpengraph(pageData, propsList) {
+  const doc = new DOMParser().parseFromString(pageData.html, "text/html");
+  const metas = doc.querySelectorAll("meta");
+  const response = {};
+
+  for (const meta of metas) {
+    const prop = meta.getAttribute("property") || meta.getAttribute("name");
+    const outputKey = prop && propsList[prop];
+
+    if (outputKey) {
+      response[outputKey] = meta.getAttribute("content") ?? "";
+    }
+  }
+
+  return response;
+}
+
+function createHtml(opengraph) {
+  return Object.entries(opengraph)
+    .map(
+      ([key, value]) => `
+      <div>
+        <dt class="text-bold">${key}</dt>
+        <dd class="text-regular">${value}</dd>
+      </div>
+    `,
+    )
+    .join("");
 }
