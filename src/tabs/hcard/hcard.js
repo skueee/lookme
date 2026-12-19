@@ -5,7 +5,7 @@ export async function init(container, pageData, i18n) {
   const card = selectRepresentativeCard(cards, pageData.url);
 
   if (card == null) {
-    div.innerHTML = `<p class="text-bold">Cannot find an HCard</p>`;
+    div.innerHTML = `<p class="text-bold">${i18n.getMessage("hcardNotFound")}</p>`;
     return;
   }
 

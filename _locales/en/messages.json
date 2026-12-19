@@ -2,7 +2,41 @@
   "extDescription": {
     "message": "A browser extension to get infos about the current page, like the whois, p-cards, webmentions..."
   },
+
   "loading": {
     "message": "Loading..."
+  },
+
+  "hcard": {
+    "message": "hcard"
+  },
+  "hcardNotFound": {
+    "message": "Cannot find an HCard"
+  },
+
+  "rdap": {
+    "message": "rdap"
+  },
+  "rdapNotFound": {
+    "message": "Cannot find RDAP infos"
+  },
+  "rdapEventsSection": {
+    "message": "Events"
+  },
+  "rdapNoEvents": {
+    "message": "No events found"
+  },
+  "rdapEntitiesSection": {
+    "message": "Entities"
+  },
+  "rdapNoEntities": {
+    "message": "No entities found"
+  },
+
+  "relme": {
+    "message": "rel=me"
+  },
+  "relmeNotFound": {
+    "message": "No rel=me link has been found"
   }
 }

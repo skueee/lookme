@@ -3,7 +3,7 @@ export async function init(container, pageData, i18n) {
 
   const links = parseLinks(pageData);
   if (links.length < 1) {
-    html = `<p class="text-bold">No rel=me link has been found</p>`
+    html = `<p class="text-bold">${i18n.getMessage("relmeNotFound")}</p>`
   } else {
     const html = createHtml(links);
   }
