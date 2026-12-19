@@ -35,8 +35,8 @@ function createHtml(link, i18n) {
   <div style="display: flex; flex-direction: column; gap: 12px;">
     <a class="text-bold" href=${link}>${link}</a>
     <form id="webmention-send-form" style="display: flex; flex-direction: column; gap: 10px;">
-      <input type="text" id="source" name="source" placeholder="Source URL" class="text-regular" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 6px; font-size: 16px; border: 1px solid #ccc;">
-      <input type="submit" value="Send" class="text-bold" style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 6px; font-size: 16px; background-color: #000000; color: white; border: none; font-weight: bold; cursor: pointer;">
+      <input type="text" id="source" name="source" placeholder="${i18n.getMessage("webmentionFormSourceURL")}" class="text-regular" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 6px; font-size: 16px; border: 1px solid #ccc;">
+      <input type="submit" value="${i18n.getMessage("webmentionFormSend")}" class="text-bold" style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 6px; font-size: 16px; background-color: #000000; color: white; border: none; font-weight: bold; cursor: pointer;">
     </form>
   </div>
   `.trim()

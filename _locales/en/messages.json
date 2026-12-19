@@ -73,5 +73,14 @@
 
   "webmention": {
     "message": "webmention"
+  },
+  "webmentionNotFound": {
+    "message": "No Webmention endpoint found"
+  },
+  "webmentionFormSourceURL": {
+    "message": "Source URL"
+  },
+  "webmentionFormSend": {
+    "message": "Send"
   }
 }
