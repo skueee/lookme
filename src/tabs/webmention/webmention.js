@@ -1,15 +1,13 @@
 export async function init(container, pageData, i18n) {
-  let html = "";
+  const div = await container.querySelector("#content-container");
 
   const link = findWebmentionUrl(pageData)
   if (!link) {
-    html = `<p class="text-bold">${i18n.getMessage("webmentionNotFound")}</p>`;
+    div.innerHTML = `<p class="text-bold">${i18n.getMessage("webmentionNotFound")}</p>`;
+    return
   } else {
-    html = createHtml(link, i18n)
+    div.innerHTML = createHtml(link, i18n)
   }
-
-  const div = await container.querySelector("#content-container");
-  div.innerHTML = html;
 
   const form = div.querySelector("#webmention-send-form")
   const source = div.querySelector("#source")
