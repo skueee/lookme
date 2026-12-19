@@ -1,33 +1,33 @@
 export async function init(container, pageData, i18n) {
   const div = await container.querySelector("#content-container");
 
-  const link = findWebmentionUrl(pageData)
+  const link = findWebmentionUrl(pageData);
   if (!link) {
     div.innerHTML = `<p class="text-bold">${i18n.getMessage("webmentionNotFound")}</p>`;
-    return
+    return;
   } else {
-    div.innerHTML = createHtml(link, i18n)
+    div.innerHTML = createHtml(link, i18n);
   }
 
-  const form = div.querySelector("#webmention-send-form")
-  const source = div.querySelector("#source")
+  const form = div.querySelector("#webmention-send-form");
+  const source = div.querySelector("#source");
 
   form.addEventListener("submit", (event) => {
-    event.preventDefault()
+    event.preventDefault();
 
-    const value = source.value.trim()
-    if (!value) return
+    const value = source.value.trim();
+    if (!value) return;
 
-    sendWebmention(value, pageData.url, link)
-    console.log("finish")
-  })
+    sendWebmention(value, pageData.url, link);
+    console.log("finish");
+  });
 }
 
 function findWebmentionUrl(pageData) {
   const doc = new DOMParser().parseFromString(pageData.html, "text/html");
 
   const links = [...doc.querySelectorAll("link"), ...doc.querySelectorAll("a")];
-  return links.filter((link) => link.relList.contains("webmention"))?.[0]?.href
+  return links.filter((link) => link.relList.contains("webmention"))?.[0]?.href;
 }
 
 function createHtml(link, i18n) {
@@ -39,15 +39,15 @@ function createHtml(link, i18n) {
       <input type="submit" value="${i18n.getMessage("webmentionFormSend")}" class="text-bold" style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 6px; font-size: 16px; background-color: #000000; color: white; border: none; font-weight: bold; cursor: pointer;">
     </form>
   </div>
-  `.trim()
+  `.trim();
 }
 
 function sendWebmention(source, target, endpoint) {
   fetch(endpoint, {
-    method: 'POST',
+    method: "POST",
     body: new URLSearchParams({
-        'source': source,
-        'target': target
-    })
+      source: source,
+      target: target,
+    }),
   });
 }

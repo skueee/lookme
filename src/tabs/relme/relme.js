@@ -1,5 +1,5 @@
 export async function init(container, pageData, i18n) {
-  let html = ``;
+  let html = "";
 
   const links = parseLinks(pageData);
   if (links.length < 1) {
@@ -16,7 +16,6 @@ function parseLinks(pageData) {
   const doc = new DOMParser().parseFromString(pageData.html, "text/html");
 
   const links = [...doc.querySelectorAll("link"), ...doc.querySelectorAll("a")];
-  let result = [];
 
   return links.filter((link) => link.relList.contains("me"));
 }

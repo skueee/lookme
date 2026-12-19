@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         url: new URL(tab.url) || "",
         html: results?.[0]?.result || "",
       };
-    } catch (e) {
+    } catch {
       return {
         url: new URL(tab.url) || null,
         html: "Unable to retrieve page HTML due to browser restrictions.",

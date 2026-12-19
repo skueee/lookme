@@ -2,12 +2,12 @@ export async function init(container, pageData, i18n) {
   let html = "";
   const div = await container.querySelector("#content-container");
 
-  const propsList = makePropsList(i18n)
-  const opengraph = parseOpengraph(pageData, propsList)
+  const propsList = makePropsList(i18n);
+  const opengraph = parseOpengraph(pageData, propsList);
   if (Object.keys(opengraph).length < 1) {
     html = `<p class="text-bold">${i18n.getMessage("opengraphNotFound")}</p>`;
   } else {
-    html = createHtml(opengraph)
+    html = createHtml(opengraph);
   }
 
   div.innerHTML = html;
@@ -23,7 +23,7 @@ function makePropsList(i18n) {
     "og:site_name": i18n.getMessage("opengraphPropsSiteName"),
     "og:video": i18n.getMessage("opengraphPropsVideo"),
     "og:article:author": i18n.getMessage("opengraphPropsArticleAuthor"),
-  }
+  };
 }
 
 function parseOpengraph(pageData, propsList) {

@@ -7,7 +7,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "lint": "fail=0; prettier . --check || fail=1; eslint . || fail=1; web-ext lint || fail=1; exit $fail",
+    "lint": "fail=0; prettier . --check || fail=1; eslint ./ || fail=1; web-ext lint || fail=1; exit $fail",
     "format": "prettier . --write",
     "dev": "web-ext run",
     "build": "web-ext build"
