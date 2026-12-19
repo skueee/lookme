@@ -8,7 +8,7 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     outputs:
-      locales_en:  ${{ steps.f.outputs.app }}
+      locales_en: ${{ steps.f.outputs.app }}
       locales_fr: ${{ steps.f.outputs.docs }}
     steps:
       - uses: actions/checkout@v7
@@ -34,7 +34,6 @@ jobs:
       - uses: actions/setup-node@v7
       - run: npm install
       - run: npm run spell:fr
-
 
   check-en:
     runs-on: ubuntu-latest
