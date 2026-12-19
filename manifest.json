@@ -24,5 +24,11 @@
   ],
   "action": {
     "default_popup": "src/popup.html"
+  },
+  "icons": {
+    "128": "icons/128.png",
+    "64": "icons/64.png",
+    "32": "icons/32.png",
+    "16": "icons/16.png"
   }
 }
