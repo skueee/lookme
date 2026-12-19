@@ -1,4 +1,4 @@
-export async function init(container, pageData) {
+export async function init(container, pageData, i18n) {
   const div = await container.querySelector("#content-container");
 
   const cards = parseHCards(pageData);

@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const tabModule = await import(extAPI.runtime.getURL(jsPath));
 
-      tabModule.init?.(container, pageData);
+      tabModule.init?.(container, pageData, i18n);
     } catch (error) {
       console.error(error);
       container.innerHTML = `<p>${error.name}: ${error.message}</p>`;

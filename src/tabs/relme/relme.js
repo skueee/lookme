@@ -1,4 +1,4 @@
-export async function init(container, pageData) {
+export async function init(container, pageData, i18n) {
   let html = ``
 
   const links = parseLinks(pageData);
