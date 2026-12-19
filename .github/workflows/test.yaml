@@ -1,0 +1,47 @@
+name: Test
+permissions:
+  contents: read
+
+on: [workflow_call, push]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    outputs:
+      locales_en:  ${{ steps.f.outputs.app }}
+      locales_fr: ${{ steps.f.outputs.docs }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+      - run: npm install
+
+      - run: npm run lint
+
+      - uses: dorny/paths-filter@f3360c560367c9daf72b88c0e6164162034c5721
+        id: f
+        with:
+          filters: |
+            locales_en: ['_locales/en/messages.json']
+            locales_fr: ['_locales/fr/messages.json']
+
+  check-fr:
+    runs-on: ubuntu-latest
+    needs: checks
+    if: needs.changes.outputs.locales_fr == 'true'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+      - run: npm install
+      - run: npm run spell:fr
+
+
+  check-en:
+    runs-on: ubuntu-latest
+    needs: checks
+    if: needs.changes.outputs.locales_en == 'true'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+      - run: npm install
+      - run: npm run spell:en
