@@ -1,9 +1,9 @@
 export async function init(container, pageData, i18n) {
-  let html = ``
+  let html = ``;
 
   const links = parseLinks(pageData);
   if (links.length < 1) {
-    html = `<p class="text-bold">${i18n.getMessage("relmeNotFound")}</p>`
+    html = `<p class="text-bold">${i18n.getMessage("relmeNotFound")}</p>`;
   } else {
     html = createHtml(links);
   }

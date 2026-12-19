@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 function localizeTab(html) {
-  if (!i18n?.getMessage) return html
+  if (!i18n?.getMessage) return html;
 
   return html.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, key) => {
     const translated = i18n.getMessage(key);
