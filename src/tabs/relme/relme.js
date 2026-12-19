@@ -5,7 +5,7 @@ export async function init(container, pageData, i18n) {
   if (links.length < 1) {
     html = `<p class="text-bold">${i18n.getMessage("relmeNotFound")}</p>`
   } else {
-    const html = createHtml(links);
+    html = createHtml(links);
   }
 
   const div = await container.querySelector("#content-container");

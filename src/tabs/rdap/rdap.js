@@ -6,7 +6,7 @@ export async function init(container, pageData, i18n) {
     const events = parseEvents(rdap.registrar);
     const entities = parseEntities(rdap.registrar);
 
-    html = createHtml(events, entities);
+    html = createHtml(i18n, events, entities);
   } catch {
     html = `
       <p class="text-bold">${i18n.getMessage("rdapNotFound")}</p>
@@ -183,25 +183,25 @@ function parseVcards(vcardArray) {
   return contact;
 }
 
-function createHtml(events = [], entities = []) {
+function createHtml(i18n, events = [], entities = []) {
   return `
     <details class="section-box" open>
       <summary class="text-bold" style="font-size: 1.3rem">${i18n.getMessage("rdapEventsSection")}</summary>
       <div class="content" style="padding: 0 25px;">
-        ${createEventsHTML(events)}
+        ${createEventsHTML(events, i18n)}
       </div>
     </details>
 
     <details class="section-box" open>
       <summary class="text-bold" style="font-size: 1.3rem">${i18n.getMessage("rdapEntitiesSection")}</summary>
       <div class="content" style="padding: 0 25px;">
-        ${createEntitiesHTML(entities)}
+        ${createEntitiesHTML(entities, i18n)}
       </div>
     </details>
   `.trim();
 }
 
-function createEventsHTML(events) {
+function createEventsHTML(events, i18n) {
   if (events.length < 1) {
     return `
       <p style="margin: 5;" class="text-bold">${i18n.getMessage("rdapNoEvents")}</p>
@@ -224,7 +224,7 @@ function createEventsHTML(events) {
     `.trim();
 }
 
-function createEntitiesHTML(entities) {
+function createEntitiesHTML(entities, i18n) {
   if (entities.length < 1) {
     return `
       <p style="margin: 5;" class="text-bold">${i18n.getMessage("rdapNoEntities")}</p>
