@@ -69,5 +69,9 @@
   },
   "opengraphPropsArticleAuthor": {
     "message": "Author"
+  },
+
+  "webmention": {
+    "message": "webmention"
   }
 }

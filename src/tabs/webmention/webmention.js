@@ -1,6 +1,55 @@
 export async function init(container, pageData, i18n) {
   let html = "";
-  const div = await container.querySelector("#content-container");
 
+  const link = findWebmentionUrl(pageData)
+  if (!link) {
+    html = `<p class="text-bold">${i18n.getMessage("webmentionNotFound")}</p>`;
+  } else {
+    html = createHtml(link, i18n)
+  }
+
+  const div = await container.querySelector("#content-container");
   div.innerHTML = html;
+
+  const form = div.querySelector("#webmention-send-form")
+  const source = div.querySelector("#source")
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault()
+
+    const value = source.value.trim()
+    if (!value) return
+
+    sendWebmention(value, pageData.url, link)
+    console.log("finish")
+  })
+}
+
+function findWebmentionUrl(pageData) {
+  const doc = new DOMParser().parseFromString(pageData.html, "text/html");
+
+  const links = [...doc.querySelectorAll("link"), ...doc.querySelectorAll("a")];
+  return links.filter((link) => link.relList.contains("webmention"))?.[0]?.href
+}
+
+function createHtml(link, i18n) {
+  return `
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <a class="text-bold" href=${link}>${link}</a>
+    <form id="webmention-send-form" style="display: flex; flex-direction: column; gap: 10px;">
+      <input type="text" id="source" name="source" placeholder="Source URL" class="text-regular" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 6px; font-size: 16px; border: 1px solid #ccc;">
+      <input type="submit" value="Send" class="text-bold" style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 6px; font-size: 16px; background-color: #000000; color: white; border: none; font-weight: bold; cursor: pointer;">
+    </form>
+  </div>
+  `.trim()
+}
+
+function sendWebmention(source, target, endpoint) {
+  fetch(endpoint, {
+    method: 'POST',
+    body: new URLSearchParams({
+        'source': source,
+        'target': target
+    })
+  });
 }
