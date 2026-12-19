@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "A browser extension to get infos about the current page, like the whois, p-cards, webmentions..."
+    "message": "Une extension pour avoir des infos sur la page actuelle, comme le whois, les hcards, webmentions..."
   },
 
   "loading": {
@@ -38,5 +38,49 @@
   },
   "relmeNotFound": {
     "message": "Pas de lien rel=me trouvé"
+  },
+
+  "opengraph": {
+    "message": "opengraph"
+  },
+  "opengraphNotFound": {
+    "message": "Aucune donnée Opengraph trouvée"
+  },
+  "opengraphPropsTitle": {
+    "message": "Titre"
+  },
+  "opengraphPropsType": {
+    "message": "Type"
+  },
+  "opengraphPropsImage": {
+    "message": "URL de l'image"
+  },
+  "opengraphPropsURL": {
+    "message": "URL"
+  },
+  "opengraphPropsDescription": {
+    "message": "Description"
+  },
+  "opengraphPropsSiteName": {
+    "message": "Nom du site"
+  },
+  "opengraphPropsVideo": {
+    "message": "URL de la vidéo"
+  },
+  "opengraphPropsArticleAuthor": {
+    "message": "Auteur"
+  },
+
+  "webmention": {
+    "message": "webmention"
+  },
+  "webmentionNotFound": {
+    "message": "Pas de point de contact Webmention trouvé"
+  },
+  "webmentionFormSourceURL": {
+    "message": "URL Source"
+  },
+  "webmentionFormSend": {
+    "message": "Envoyer"
   }
 }

@@ -10,8 +10,12 @@
     "webmention",
     "webmentions",
     "hcard",
+    "hcards",
     "rdap",
     "rel",
-    "opengraph"
+    "opengraph",
+
+    "entitée",
+    "entitées"
   ]
 }
