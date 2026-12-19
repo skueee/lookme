@@ -3,7 +3,9 @@
   "name": "Whois Plus",
   "version": "1.0",
 
-  "description": "A browser extension to get infos about the current page, like the whois, p-cards, webmentions...",
+  "description": "__MSG_extDescription__",
+
+  "default_locale": "en",
 
   "browser_specific_settings": {
     "gecko": {

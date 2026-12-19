@@ -1,0 +1,8 @@
+{
+  "extDescription": {
+    "message": "A browser extension to get infos about the current page, like the whois, p-cards, webmentions..."
+  },
+  "loading": {
+    "message": "Loading..."
+  }
+}

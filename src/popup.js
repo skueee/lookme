@@ -1,4 +1,5 @@
 const extAPI = globalThis.browser || globalThis.chrome;
+const i18n = extAPI.i18n;
 
 document.addEventListener("DOMContentLoaded", async () => {
   const container = document.getElementById("content-container");
@@ -19,9 +20,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         throw new Error(`HTTP ${response.status}`);
       }
 
-      const html = await response.clone().text();
+      const html = await response.text();
 
-      container.innerHTML = html;
+      container.innerHTML = localizeTab(html);
 
       const tabModule = await import(extAPI.runtime.getURL(jsPath));
 
@@ -69,3 +70,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   loadTab("rdap");
 });
+
+function localizeTab(html) {
+  if (!i18n?.getMessage) return html
+
+  return html.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, key) => {
+    const translated = i18n.getMessage(key);
+    return translated || match;
+  });
+}
