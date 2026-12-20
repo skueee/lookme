@@ -1,3 +1,11 @@
+/**
+ * "Initialize" the tab: load and show the data
+ *
+ * @param {HTMLElement} container - Element where the tab is rendered
+ * @param {{URL: string, HTML: string}} pageData - URL and HTML of the current page
+ * @param {typeof browser.i18n} i18n - The i18n object to getMessage()
+ * @returns {Promise<void>}
+ */
 export async function init(container, pageData, i18n) {
   const div = await container.querySelector("#content-container");
 
@@ -28,6 +36,12 @@ export async function init(container, pageData, i18n) {
   });
 }
 
+/**
+ * Finds the webmention endpoint URL
+ *
+ * @param {{URL: string, HTML: string}} pageData
+ * @returns {string | null}
+ */
 function findWebmentionUrl(pageData) {
   const doc = new DOMParser().parseFromString(pageData.html, "text/html");
 
@@ -35,6 +49,12 @@ function findWebmentionUrl(pageData) {
   return links.filter((link) => link.relList.contains("webmention"))?.[0]?.href;
 }
 
+/**
+ *
+ * @param {string} link
+ * @param {typeof browser.i18n} i18n
+ * @returns {string}
+ */
 function createHtml(link, i18n) {
   return `
   <div style="display: flex; flex-direction: column; gap: 12px;">
@@ -47,6 +67,13 @@ function createHtml(link, i18n) {
   `.trim();
 }
 
+/**
+ * Sends a webmention
+ *
+ * @param {string} source - The source URL of the webmention (page mentionning)
+ * @param {string} target - The target URL of the webmention (page mentionned)
+ * @param {string} endpoint - The webmention endpoint
+ */
 export function sendWebmention(source, target, endpoint) {
   fetch(endpoint, {
     method: "POST",

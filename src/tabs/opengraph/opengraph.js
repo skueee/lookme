@@ -1,3 +1,11 @@
+/**
+ * "Initialize" the tab: load and show the data
+ *
+ * @param {HTMLElement} container - Element where the tab is rendered
+ * @param {{URL: string, HTML: string}} pageData - URL and HTML of the current page
+ * @param {typeof browser.i18n} i18n - The i18n object to getMessage()
+ * @returns {Promise<void>}
+ */
 export async function init(container, pageData, i18n) {
   let html = "";
   const div = await container.querySelector("#content-container");
@@ -13,6 +21,12 @@ export async function init(container, pageData, i18n) {
   div.innerHTML = html;
 }
 
+/**
+ * Makes a dictionnary with each possible opengraph metadata and it's localized name
+ *
+ * @param {typeof browser.i18n} i18n
+ * @returns
+ */
 function makePropsList(i18n) {
   return {
     "og:title": i18n.getMessage("opengraphPropsTitle"),
@@ -26,6 +40,13 @@ function makePropsList(i18n) {
   };
 }
 
+/**
+ * Finds all the opengraph data and put it in a key-value dict
+ *
+ * @param {{URL: string, HTML: string}} pageData - URL and HTML of the current page
+ * @param {ReturnType<typeof makePropsList>} propsList
+ * @returns
+ */
 function parseOpengraph(pageData, propsList) {
   const doc = new DOMParser().parseFromString(pageData.html, "text/html");
   const metas = doc.querySelectorAll("meta");
@@ -43,6 +64,12 @@ function parseOpengraph(pageData, propsList) {
   return response;
 }
 
+/**
+ * Creates the html
+ *
+ * @param {ReturnType<parseOpengraph>} opengraph
+ * @returns {string}
+ */
 function createHtml(opengraph) {
   return Object.entries(opengraph)
     .map(

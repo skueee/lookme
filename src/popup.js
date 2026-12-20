@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const pageData = await getCurrentPageData();
 
+  /** Loads a tab on click and calls it's init function */
   async function loadTab(tabName) {
     try {
       const htmlPath = `src/tabs/${tabName}/${tabName}.html`;
@@ -22,17 +23,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const html = await response.text();
 
-      container.innerHTML = localizeTab(html);
+      container.innerHTML = localizeTab(html); // Takes the html and localizes it before showing it
 
       const tabModule = await import(extAPI.runtime.getURL(jsPath));
 
-      tabModule.init?.(container, pageData, i18n);
+      tabModule.init?.(container, pageData, i18n); // Calls the tab logic thing
     } catch (error) {
       console.error(error);
       container.innerHTML = `<p>${error.name}: ${error.message}</p>`;
     }
   }
 
+  /** Gets page data for the tabs to use */
   async function getCurrentPageData() {
     const tabs = await extAPI.tabs.query({ active: true, currentWindow: true });
     const tab = tabs[0];
@@ -71,6 +73,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   loadTab("rdap");
 });
 
+/**
+ * Take html of a tab and localizes each string that is surrounded by {}
+ *
+ * For example, this would be localized using the veryCoolString string in the locale: `{veryCoolString}`
+ */
 function localizeTab(html) {
   if (!i18n?.getMessage) return html;
 
