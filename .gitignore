@@ -2,3 +2,4 @@ node_modules/
 .zed/
 web-ext-artifacts/
 .vitest/
+temp/
