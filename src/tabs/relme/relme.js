@@ -1,3 +1,11 @@
+/**
+ * "Initialize" the tab: load and show the data
+ *
+ * @param {HTMLElement} container - Element where the tab is rendered
+ * @param {{URL: string, HTML: string}} pageData - URL and HTML of the current page
+ * @param {typeof browser.i18n} i18n - The i18n object to getMessage()
+ * @returns {Promise<void>}
+ */
 export async function init(container, pageData, i18n) {
   let html = "";
 
@@ -12,6 +20,12 @@ export async function init(container, pageData, i18n) {
   div.innerHTML = html;
 }
 
+/**
+ * Parses all links with a rel=me on page
+ *
+ * @param {{URL: string, HTML: string}} pageData - URL and HTML of the current page
+ * @returns {Array<HTMLLinkElement | HTMLAnchorElement>}
+ */
 function parseLinks(pageData) {
   const doc = new DOMParser().parseFromString(pageData.html, "text/html");
 
@@ -20,6 +34,11 @@ function parseLinks(pageData) {
   return links.filter((link) => link.relList.contains("me"));
 }
 
+/**
+ *
+ * @param {ReturnType<parseLinks>} links
+ * @returns {string}
+ */
 function createHtml(links) {
   return links
     .map((link) => formatLinkLabel(link.href, link.textContent))

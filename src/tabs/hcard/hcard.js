@@ -1,3 +1,11 @@
+/**
+ * "Initialize" the tab: load and show the data
+ *
+ * @param {HTMLElement} container - Element where the tab is rendered
+ * @param {{URL: string, HTML: string}} pageData - URL and HTML of the current page
+ * @param {typeof browser.i18n} i18n - The i18n object to getMessage()
+ * @returns {Promise<void>}
+ */
 export async function init(container, pageData, i18n) {
   const div = await container.querySelector("#content-container");
 
@@ -12,6 +20,12 @@ export async function init(container, pageData, i18n) {
   div.innerHTML = createHtml(card);
 }
 
+/**
+ * Gets all the hcards on the page
+ *
+ * @param {{URL: string, HTML: string}} pageData
+ * @returns {Array<Element>}
+ */
 function parseHCards(pageData) {
   const doc = new DOMParser().parseFromString(pageData.html, "text/html");
   return [
@@ -122,6 +136,13 @@ function parseHCardElement(cardEl, baseUrl) {
   return dict;
 }
 
+/**
+ * Takes an array of hcards and returns the representative one
+ *
+ * @param {Array<Element>} cards - The hcards array
+ * @param {String} url - URL of the current page
+ * @returns {Element | null}
+ */
 function selectRepresentativeCard(cards, url) {
   if (!cards.length) return null;
   const targetUrl = resolveUrl(url, url);
@@ -152,6 +173,11 @@ function selectRepresentativeCard(cards, url) {
   return null;
 }
 
+/**
+ *
+ * @param {Element} card - The representative hcard
+ * @returns {string}
+ */
 function createHtml(card) {
   return Object.entries(card)
     .map(

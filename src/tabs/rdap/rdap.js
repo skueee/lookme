@@ -1,3 +1,11 @@
+/**
+ * "Initialize" the tab: load and show the data
+ *
+ * @param {HTMLElement} container - Element where the tab is rendered
+ * @param {{URL: string, HTML: string}} pageData - URL and HTML of the current page
+ * @param {typeof browser.i18n} i18n - The i18n object to getMessage()
+ * @returns {Promise<void>}
+ */
 export async function init(container, pageData, i18n) {
   let html = "";
   try {
@@ -17,6 +25,12 @@ export async function init(container, pageData, i18n) {
   div.innerHTML = html;
 }
 
+/**
+ * Queries the RDAP servers to get all the infos
+ *
+ * @param {string} url - The URL of the page to query
+ * @returns {{registry: any, registrar: any | null}}
+ */
 async function RDAPQuery(url) {
   const hostname = url.hostname;
   const parts = hostname.split(".");
@@ -183,6 +197,13 @@ function parseVcards(vcardArray) {
   return contact;
 }
 
+/**
+ *
+ * @param {typeof browser.i18n} i18n
+ * @param {ReturnType<parseEvents>} events
+ * @param {ReturnType<parseEntities>} entities
+ * @returns {string}
+ */
 function createHtml(i18n, events = [], entities = []) {
   return `
     <details class="section-box" open>
@@ -201,6 +222,13 @@ function createHtml(i18n, events = [], entities = []) {
   `.trim();
 }
 
+/**
+ * Formats the events section on the html
+ *
+ * @param {ReturnType<parseEvents>} events
+ * @param {typeof browser.i18n} i18n
+ * @returns {string}
+ */
 function createEventsHTML(events, i18n) {
   if (events.length < 1) {
     return `
@@ -224,6 +252,13 @@ function createEventsHTML(events, i18n) {
     `.trim();
 }
 
+/**
+ * Formats the entities section on the html
+ *
+ * @param {ReturnType<parseEntities>} entities
+ * @param {typeof browser.i18n} i18n
+ * @returns {string}
+ */
 function createEntitiesHTML(entities, i18n) {
   if (entities.length < 1) {
     return `
