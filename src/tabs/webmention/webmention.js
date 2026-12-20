@@ -11,6 +11,7 @@ export async function init(container, pageData, i18n) {
 
   const form = div.querySelector("#webmention-send-form");
   const source = div.querySelector("#source");
+  const submitButton = div.querySelector("#submit");
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -20,6 +21,10 @@ export async function init(container, pageData, i18n) {
 
     sendWebmention(value, pageData.url, link);
     console.log("finish");
+
+    submitButton.value = i18n.getMessage("webmentionFormSent");
+    submitButton.style["background-color"] = "#33ff47";
+    submitButton.style["color"] = "#000a01";
   });
 }
 
@@ -36,7 +41,7 @@ function createHtml(link, i18n) {
     <a class="text-bold" href=${link}>${link}</a>
     <form id="webmention-send-form" style="display: flex; flex-direction: column; gap: 10px;">
       <input type="text" id="source" name="source" placeholder="${i18n.getMessage("webmentionFormSourceURL")}" class="text-regular" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 6px; font-size: 16px; border: 1px solid #ccc;">
-      <input type="submit" value="${i18n.getMessage("webmentionFormSend")}" class="text-bold" style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 6px; font-size: 16px; background-color: #000000; color: white; border: none; font-weight: bold; cursor: pointer;">
+      <input type="submit" id="submit" value="${i18n.getMessage("webmentionFormSend")}" class="text-bold" style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 6px; font-size: 16px; background-color: #000000; color: white; border: none; font-weight: bold; cursor: pointer;">
     </form>
   </div>
   `.trim();

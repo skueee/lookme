@@ -82,5 +82,8 @@
   },
   "webmentionFormSend": {
     "message": "Send"
+  },
+  "webmentionFormSent": {
+    "message": "Sent!"
   }
 }
