@@ -14,9 +14,10 @@ export async function init(container, pageData, i18n) {
 
 function parseHCards(pageData) {
   const doc = new DOMParser().parseFromString(pageData.html, "text/html");
-  return [...doc.querySelectorAll(".h-card"), ...doc.querySelectorAll(".vcard")].map((el) =>
-    parseHCardElement(el, pageData.url),
-  );
+  return [
+    ...doc.querySelectorAll(".h-card"),
+    ...doc.querySelectorAll(".vcard"),
+  ].map((el) => parseHCardElement(el, pageData.url));
 }
 
 function resolveUrl(raw, baseUrl) {
