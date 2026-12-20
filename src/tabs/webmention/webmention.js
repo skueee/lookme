@@ -11,7 +11,7 @@ export async function init(container, pageData, i18n) {
 
   const form = div.querySelector("#webmention-send-form");
   const source = div.querySelector("#source");
-  const submitButton = div.querySelector("#submit")
+  const submitButton = div.querySelector("#submit");
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -22,9 +22,9 @@ export async function init(container, pageData, i18n) {
     sendWebmention(value, pageData.url, link);
     console.log("finish");
 
-    submitButton.value = i18n.getMessage("webmentionFormSent")
-    submitButton.style["background-color"] = "#33ff47"
-    submitButton.style["color"] = "#000a01"
+    submitButton.value = i18n.getMessage("webmentionFormSent");
+    submitButton.style["background-color"] = "#33ff47";
+    submitButton.style["color"] = "#000a01";
   });
 }
 
