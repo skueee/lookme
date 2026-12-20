@@ -18,4 +18,4 @@ npm run build
 
 mv web-ext-artifacts/* ../web-ext-artifacts/
 cd ..
-# rm -rf temp
+rm -rf temp
