@@ -42,7 +42,7 @@ function createHtml(link, i18n) {
   `.trim();
 }
 
-function sendWebmention(source, target, endpoint) {
+export function sendWebmention(source, target, endpoint) {
   fetch(endpoint, {
     method: "POST",
     body: new URLSearchParams({
