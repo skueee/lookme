@@ -11,7 +11,7 @@
   font-family: "Google Sans Flex";
   font-weight: 400;
   font-stretch: 100%;
-  font-size: ;
+  font-size:;
 }
 
 html.ff-mobile .text-regular {
@@ -108,7 +108,7 @@ html.ff-mobile .tabbar {
 
 html.ff-mobile .tab-btn {
   border-radius: 5px;
-  font-size: 1.9rem
+  font-size: 1.9rem;
 }
 
 .tab-btn-end {
