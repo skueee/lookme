@@ -14,10 +14,18 @@
   font-size: ;
 }
 
+html.ff-mobile .text-regular {
+  font-size: 2rem;
+}
+
 .text-bold {
   font-family: "Google Sans Flex";
   font-weight: 600;
   font-stretch: 100%;
+}
+
+html.ff-mobile .text-bold {
+  font-size: 2rem;
 }
 
 .text-bold-long {
@@ -30,6 +38,10 @@
   font-family: "Google Sans Flex";
   font-weight: 1000;
   font-stretch: 151%;
+}
+
+html.ff-mobile .text-title {
+  font-size: 4rem;
 }
 
 @font-face {
