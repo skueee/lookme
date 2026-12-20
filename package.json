@@ -10,6 +10,7 @@
     "lint": "fail=0; prettier . --check || fail=1; eslint ./ || fail=1; web-ext lint || fail=1; exit $fail",
     "format": "prettier . --write",
     "dev": "web-ext run",
+    "dev:mobile": "web-ext run -t firefox-android --firefox-apk org.mozilla.firefox --adb-device",
     "build": "web-ext build",
     "spell:en": "cspell lint --no-progress --locale en \"_locales/en/messages.json\"",
     "spell:fr": "cspell lint --no-progress --locale fr \"_locales/fr/messages.json\"",

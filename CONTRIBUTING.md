@@ -51,6 +51,11 @@ npm run build
 ./build.sh
 ```
 
+If you want to try the Android version, take an Android device with Firefox installed and USB debugging enabled, connect it via adb, copy its device id, and run this:
+```
+npm run dev:mobile -- <device id>
+```
+
 ### Testing
 
 Before any PR, please run these:
