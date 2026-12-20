@@ -146,4 +146,21 @@ describe("hCard", () => {
     expect(target.textContent).toContain("Very Cool Site Owner");
     expect(target.textContent).not.toContain("Guest Author");
   });
+  test("Do not show data when there is no representative hcard", async () => {
+    const { container, target } = createContainerWithTarget();
+    const i18n = { getMessage: vi.fn(() => "Cannot find an HCard") };
+
+    const html = `
+      <main>
+        <div class="vcard">
+          <a class="fn u-url" href="https://neal.fun/">Neal</a>
+          <a class="tel">112</a>
+        </div>
+      </main>`;
+
+    await init(container, { url: "https://www.ismycomputeronfire.com/", html: html }, i18n);
+
+    expect(target.textContent).not.toContain("112")
+    expect(i18n.getMessage).toHaveBeenCalled()
+  })
 });
