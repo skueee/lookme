@@ -130,15 +130,24 @@ function selectRepresentativeCard(cards, url) {
       resolveUrl(u, url),
     );
 
+  const getCardUrls = (card) => [
+      ...toUrlList(card.url),
+      ...toUrlList(card.uid),
+    ];
+
   if (targetUrl) {
-    const direct = cards.find((card) => {
-      const urls = [...toUrlList(card.url), ...toUrlList(card.uid)];
-      return urls.includes(targetUrl);
-    });
+    const direct = cards.find((card) => getCardUrls(card).includes(targetUrl));
     if (direct) return direct;
   }
 
-  if (cards.length === 1) return cards[0];
+  const eligibleCards = targetUrl
+    ? cards.filter((card) => {
+        const cardUrls = getCardUrls(card);
+        return cardUrls.length === 0 || cardUrls.includes(targetUrl);
+      })
+    : cards;
+
+  if (eligibleCards.length === 1) return eligibleCards[0];
 
   return null;
 }
