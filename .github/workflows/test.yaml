@@ -2,7 +2,7 @@ name: Test
 permissions:
   contents: read
 
-on: [workflow_call, push]
+on: [workflow_call, pull_request]
 
 jobs:
   checks:
@@ -17,6 +17,7 @@ jobs:
       - run: npm install
 
       - run: npm run lint
+      - run: npm run test
 
       - uses: dorny/paths-filter@f3360c560367c9daf72b88c0e6164162034c5721
         id: f
