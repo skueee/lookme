@@ -7,6 +7,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const pageData = await getCurrentPageData();
 
+  if (await isOnMobile()) {
+    document.documentElement.classList.add("ff-mobile");
+  }
+
   /** Loads a tab on click and calls it's init function */
   async function loadTab(tabName) {
     try {
@@ -85,4 +89,9 @@ function localizeTab(html) {
     const translated = i18n.getMessage(key);
     return translated || match;
   });
+}
+
+async function isOnMobile() {
+  const info = await extAPI.runtime.getPlatformInfo();
+  return info.os === "android" || info.os === "ios";
 }
