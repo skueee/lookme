@@ -131,9 +131,9 @@ function selectRepresentativeCard(cards, url) {
     );
 
   const getCardUrls = (card) => [
-      ...toUrlList(card.url),
-      ...toUrlList(card.uid),
-    ];
+    ...toUrlList(card.url),
+    ...toUrlList(card.uid),
+  ];
 
   if (targetUrl) {
     const direct = cards.find((card) => getCardUrls(card).includes(targetUrl));

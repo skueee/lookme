@@ -158,9 +158,13 @@ describe("hCard", () => {
         </div>
       </main>`;
 
-    await init(container, { url: "https://www.ismycomputeronfire.com/", html: html }, i18n);
+    await init(
+      container,
+      { url: "https://www.ismycomputeronfire.com/", html: html },
+      i18n,
+    );
 
-    expect(target.textContent).not.toContain("112")
-    expect(i18n.getMessage).toHaveBeenCalled()
-  })
+    expect(target.textContent).not.toContain("112");
+    expect(i18n.getMessage).toHaveBeenCalled();
+  });
 });
