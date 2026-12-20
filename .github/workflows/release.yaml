@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v7
 
       - run: npm install
-      - run: npm run build
+      - run: chmod +x build.sh && ./build.sh
 
       - name: Upload web-ext artifact to release
         uses: softprops/action-gh-release@v3
