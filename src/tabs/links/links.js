@@ -7,8 +7,8 @@
  * @returns {Promise<void>}
  */
 export async function init(container, pageData, i18n) {
-  const links = parseLinks(pageData, i18n)
-  const html = createHtml(links)
+  const links = parseLinks(pageData, i18n);
+  const html = createHtml(links);
 
   const div = await container.querySelector("#content-container");
   div.innerHTML = html;
@@ -18,18 +18,18 @@ export async function init(container, pageData, i18n) {
  * @type {Object<string, Function>}
  */
 const compatibleRels = {
-  "alternate": parseAlternate,
-  "me": parseMe,
-  "next": parseDirection,
-  "prev": parseDirection,
-  "first": parseDirection,
-  "last": parseDirection,
-  "icon": parseIcon,
+  alternate: parseAlternate,
+  me: parseMe,
+  next: parseDirection,
+  prev: parseDirection,
+  first: parseDirection,
+  last: parseDirection,
+  icon: parseIcon,
   "apple-touch-icon": parseIcon,
-  "canonical": parseMisc,
-  "manifest": parseMisc,
-  "license": parseMisc,
-  "sitemap": parseMisc,
+  canonical: parseMisc,
+  manifest: parseMisc,
+  license: parseMisc,
+  sitemap: parseMisc,
 };
 
 /**
@@ -39,24 +39,24 @@ const compatibleRels = {
  * @param {typeof brower.i18n} i18n
  */
 function parseLinks(pageData, i18n) {
-  const doc = new DOMParser().parseFromString(pageData.html, "text/html")
+  const doc = new DOMParser().parseFromString(pageData.html, "text/html");
   const links = [...doc.querySelectorAll("link"), ...doc.querySelectorAll("a")];
 
-  const result = {}
+  const result = {};
 
   for (let i in links) {
     if (!links[i].rel) continue;
-    const rels = links[i].rel.split(" ")
+    const rels = links[i].rel.split(" ");
     for (let j in rels) {
       if (!compatibleRels[rels[j]]) continue;
 
       /** @type {[string, [string, string]]} */
       const returned = compatibleRels[rels[j]](links[i], rels[j], i18n);
-      (result[returned[0]] ??= []).push(returned[1])
+      (result[returned[0]] ??= []).push(returned[1]);
     }
   }
 
-  return result
+  return result;
 }
 
 /**
@@ -67,12 +67,19 @@ function parseLinks(pageData, i18n) {
  * @returns {[string, [string, string]]}
  */
 function parseAlternate(link, _matched, i18n) {
-  const feeds = ["application/rss+xml", "application/atom+xml", "application/feed+json"]
+  const feeds = [
+    "application/rss+xml",
+    "application/atom+xml",
+    "application/feed+json",
+  ];
 
   if (link.hreflang) {
-    return [i18n.getMessage("linksCategoryLanguages"), [link.hreflang, link.href]]
+    return [
+      i18n.getMessage("linksCategoryLanguages"),
+      [link.hreflang, link.href],
+    ];
   } else if (link.type && feeds.includes(link.type)) {
-    return [i18n.getMessage("linksCategoryFeeds"), [link.type, link.href]]
+    return [i18n.getMessage("linksCategoryFeeds"), [link.type, link.href]];
   }
 }
 
@@ -84,7 +91,7 @@ function parseAlternate(link, _matched, i18n) {
  * @returns {[string, [string, string]]}
  */
 function parseMe(link, _matched, i18n) {
-  return [i18n.getMessage("linksCategoryMe"), [link.textContent, link.href]]
+  return [i18n.getMessage("linksCategoryMe"), [link.textContent, link.href]];
 }
 
 /**
@@ -100,9 +107,12 @@ function parseDirection(link, matched, i18n) {
     next: i18n.getMessage("linksCategoryDirectionsNext"),
     first: i18n.getMessage("linksCategoryDirectionsFirst"),
     last: i18n.getMessage("linksCategoryDirectionsLast"),
-  }
+  };
 
-  return [i18n.getMessage("linksCategoryDirections"), [matches[matched], link.href]]
+  return [
+    i18n.getMessage("linksCategoryDirections"),
+    [matches[matched], link.href],
+  ];
 }
 
 /**
@@ -116,9 +126,9 @@ function parseIcon(link, matched, i18n) {
   const matches = {
     icon: i18n.getMessage("linksCategoryIconsIcon"),
     "apple-touch-icon": i18n.getMessage("linksCategoryIconsAppleTouchIcon"),
-  }
+  };
 
-  return [i18n.getMessage("linksCategoryIcons"), [matches[matched], link.href]]
+  return [i18n.getMessage("linksCategoryIcons"), [matches[matched], link.href]];
 }
 
 /**
@@ -134,9 +144,9 @@ function parseMisc(link, matched, i18n) {
     manifest: i18n.getMessage("linksCategoryMiscManifest"),
     license: i18n.getMessage("linksCategoryMiscLicense"),
     sitemap: i18n.getMessage("linksCategoryMiscSitemap"),
-  }
+  };
 
-  return [i18n.getMessage("linksCategoryMisc"), [match[matched], link.href]]
+  return [i18n.getMessage("linksCategoryMisc"), [match[matched], link.href]];
 }
 
 /**
@@ -149,7 +159,10 @@ function createHtml(links) {
   return Object.entries(links)
     .map(([groupTitle, entries]) => {
       const itemsHtml = entries
-        .map(([key, value]) => `<li class="text-regular"><span class="text-bold">${key}: </span><a href="${value}">${value}</a></li>`)
+        .map(
+          ([key, value]) =>
+            `<li class="text-regular"><span class="text-bold">${key}: </span><a href="${value}">${value}</a></li>`,
+        )
         .join("");
 
       return `
