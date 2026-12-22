@@ -25,9 +25,16 @@ export async function init(container, pageData, i18n) {
 const compatibleRels = {
   "alternate": parseAlternate,
   "me": parseMe,
-  "direction": parseDirection,
+  "next": parseDirection,
+  "prev": parseDirection,
+  "first": parseDirection,
+  "last": parseDirection,
   "icon": parseIcon,
-  "misc": parseMisc,
+  "apple-touch-icon": parseIcon,
+  "canonical": parseMisc,
+  "manifest": parseMisc,
+  "license": parseMisc,
+  "sitemap": parseMisc,
 };
 
 /**
