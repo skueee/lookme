@@ -7,7 +7,7 @@
  * @returns {Promise<void>}
  */
 export async function init(container, pageData, i18n) {
-  let html = ""
+  let html = "";
 
   const links = parseLinks(pageData, i18n);
   if (Object.keys(links).length < 1) {
@@ -86,10 +86,13 @@ function parseAlternate(link, _matched, i18n) {
       [link.hreflang, link.href],
     ];
   } else if (link.type && feeds.includes(link.type.toLowerCase())) {
-    return [i18n.getMessage("linksCategoryFeeds"), [link.type.toLowerCase(), link.href]];
+    return [
+      i18n.getMessage("linksCategoryFeeds"),
+      [link.type.toLowerCase(), link.href],
+    ];
   }
 
-  return undefined
+  return undefined;
 }
 
 /**
