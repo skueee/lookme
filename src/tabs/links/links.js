@@ -7,8 +7,14 @@
  * @returns {Promise<void>}
  */
 export async function init(container, pageData, i18n) {
+  let html = ""
+
   const links = parseLinks(pageData, i18n);
-  const html = createHtml(links);
+  if (Object.keys(links).length < 1) {
+    html = `<p class="text-bold">${i18n.getMessage("linksNotFound")}</p>`;
+  } else {
+    html = createHtml(links);
+  }
 
   const div = await container.querySelector("#content-container");
   div.innerHTML = html;
