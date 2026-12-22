@@ -33,13 +33,6 @@
     "message": "No entities found"
   },
 
-  "relme": {
-    "message": "rel=me"
-  },
-  "relmeNotFound": {
-    "message": "No rel=me link has been found"
-  },
-
   "opengraph": {
     "message": "opengraph"
   },
