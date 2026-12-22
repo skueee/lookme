@@ -33,11 +33,59 @@
     "message": "Aucune entitée trouvée"
   },
 
-  "relme": {
-    "message": "rel=me"
+  "links": {
+    "message": "liens"
   },
-  "relmeNotFound": {
-    "message": "Pas de lien rel=me trouvé"
+  "linksNotFound": {
+    "message": "Aucun lien spécial trouvé sur cette page"
+  },
+  "linksCategoryLanguages": {
+    "message": "Langues"
+  },
+  "linksCategoryFeeds": {
+    "message": "Flux"
+  },
+  "linksCategoryMe": {
+    "message": "Moi"
+  },
+  "linksCategoryDirections": {
+    "message": "Directions"
+  },
+  "linksCategoryDirectionsPrev": {
+    "message": "Précédent"
+  },
+  "linksCategoryDirectionsNext": {
+    "message": "Suivant"
+  },
+  "linksCategoryDirectionsFirst": {
+    "message": "Premier"
+  },
+  "linksCategoryDirectionsLast": {
+    "message": "Dernier"
+  },
+  "linksCategoryIcons": {
+    "message": "Icones"
+  },
+  "linksCategoryIconsIcon": {
+    "message": "Icone"
+  },
+  "linksCategoryIconsAppleTouchIcon": {
+    "message": "Icone Apple Touch"
+  },
+  "linksCategoryMisc": {
+    "message": "Autres"
+  },
+  "linksCategoryMiscCanonical": {
+    "message": "Canonical"
+  },
+  "linksCategoryMiscManifest": {
+    "message": "Manifeste"
+  },
+  "linksCategoryMiscLicense": {
+    "message": "Licence"
+  },
+  "linksCategoryMiscSitemap": {
+    "message": "Sitemap"
   },
 
   "opengraph": {
