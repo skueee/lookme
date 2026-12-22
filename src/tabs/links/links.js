@@ -51,13 +51,14 @@ function parseLinks(pageData, i18n) {
   const result = {};
 
   for (let i in links) {
-    if (!links[i].rel) continue;
-    const rels = links[i].rel.split(" ");
+    if (!links[i].rel || !links[i].href) continue;
+    const rels = links[i].rel.toLowerCase().split(" ");
     for (let j in rels) {
-      if (!compatibleRels[rels[j]]) continue;
+      if (!Object.hasOwn(compatibleRels, rels[j])) continue;
 
-      /** @type {[string, [string, string]]} */
+      /** @type {[string, [string, string]] | undefined} */
       const returned = compatibleRels[rels[j]](links[i], rels[j], i18n);
+      if (returned == undefined) continue;
       (result[returned[0]] ??= []).push(returned[1]);
     }
   }
@@ -84,9 +85,11 @@ function parseAlternate(link, _matched, i18n) {
       i18n.getMessage("linksCategoryLanguages"),
       [link.hreflang, link.href],
     ];
-  } else if (link.type && feeds.includes(link.type)) {
-    return [i18n.getMessage("linksCategoryFeeds"), [link.type, link.href]];
+  } else if (link.type && feeds.includes(link.type.toLowerCase())) {
+    return [i18n.getMessage("linksCategoryFeeds"), [link.type.toLowerCase(), link.href]];
   }
+
+  return undefined
 }
 
 /**

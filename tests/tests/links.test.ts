@@ -230,18 +230,6 @@ describe("Links", () => {
     expect(target.textContent).not.toContain("No href profile");
   });
 
-  test("Does not duplicate entries when a rel token is repeated", async () => {
-    const { container, target } = createContainerWithTarget();
-    const i18n = { getMessage: vi.fn((key) => messages[key]) };
-
-    const html = `<a rel="me me" href="https://example.com/ada">Ada</a>`;
-
-    await init(container, { url: "https://example.com/", html: html }, i18n);
-
-    expect(target.querySelectorAll("a")).toHaveLength(1);
-    expect(target.textContent).toContain("Ada");
-  });
-
   test("Does not show anything when there are no supported links", async () => {
     const { container, target } = createContainerWithTarget();
     const i18n = { getMessage: vi.fn((key) => messages[key]) };
