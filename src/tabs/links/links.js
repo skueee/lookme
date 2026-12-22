@@ -7,13 +7,8 @@
  * @returns {Promise<void>}
  */
 export async function init(container, pageData, i18n) {
-  console.log(1)
   const links = parseLinks(pageData, i18n)
-  console.log(links)
-
-  console.log(2)
   const html = createHtml(links)
-  console.log(html)
 
   const div = await container.querySelector("#content-container");
   div.innerHTML = html;
