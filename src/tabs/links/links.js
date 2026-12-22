@@ -8,7 +8,7 @@
  */
 export async function init(container, pageData, i18n) {
   console.log(1)
-  const links = parseLinks(pageData)
+  const links = parseLinks(pageData, i18n)
   console.log(links)
 
   console.log(2)
@@ -41,8 +41,9 @@ const compatibleRels = {
  * Parses every link on the page, checks what it is, and returns a dictionnary with links needed for the tab
  *
  * @param {{url: string, html: string}} pageData
+ * @param {typeof brower.i18n} i18n
  */
-function parseLinks(pageData) {
+function parseLinks(pageData, i18n) {
   const doc = new DOMParser().parseFromString(pageData.html, "text/html")
   const links = [...doc.querySelectorAll("link"), ...doc.querySelectorAll("a")];
 
@@ -55,7 +56,7 @@ function parseLinks(pageData) {
       if (!compatibleRels[rels[j]]) continue;
 
       /** @type {[string, [string, string]]} */
-      const returned = compatibleRels[rels[j]](links[i], rels[j]);
+      const returned = compatibleRels[rels[j]](links[i], rels[j], i18n);
       (result[returned[0]] ??= []).push(returned[1])
     }
   }
@@ -70,13 +71,13 @@ function parseLinks(pageData) {
  * @param {string} _matched - The rel that matched
  * @returns {[string, [string, string]]}
  */
-function parseAlternate(link, _matched) {
+function parseAlternate(link, _matched, i18n) {
   const feeds = ["application/rss+xml", "application/atom+xml", "application/feed+json"]
 
   if (link.hreflang) {
-    return ["Language", [link.hreflang, link.href]]
+    return [i18n.getMessage("linksCategoryLanguages"), [link.hreflang, link.href]]
   } else if (link.type && feeds.includes(link.type)) {
-    return ["Feeds", [link.type, link.href]]
+    return [i18n.getMessage("linksCategoryFeeds"), [link.type, link.href]]
   }
 }
 
@@ -87,8 +88,8 @@ function parseAlternate(link, _matched) {
  * @param {string} _matched - The rel that matched
  * @returns {[string, [string, string]]}
  */
-function parseMe(link, _matched) {
-  return ["Me", [link.textContent, link.href]]
+function parseMe(link, _matched, i18n) {
+  return [i18n.getMessage("linksCategoryMe"), [link.textContent, link.href]]
 }
 
 /**
@@ -98,8 +99,15 @@ function parseMe(link, _matched) {
  * @param {string} matched - The rel that matched
  * @returns {[string, [string, string]]}
  */
-function parseDirection(link, matched) {
-  return ["Direction", [matched, link.href]]
+function parseDirection(link, matched, i18n) {
+  const matches = {
+    prev: i18n.getMessage("linksCategoryDirectionsPrev"),
+    next: i18n.getMessage("linksCategoryDirectionsNext"),
+    first: i18n.getMessage("linksCategoryDirectionsFirst"),
+    last: i18n.getMessage("linksCategoryDirectionsLast"),
+  }
+
+  return [i18n.getMessage("linksCategoryDirections"), [matches[matched], link.href]]
 }
 
 /**
@@ -109,15 +117,13 @@ function parseDirection(link, matched) {
  * @param {string} matched - The rel that matched
  * @returns {[string, [string, string]]}
  */
-function parseIcon(link, matched) {
-  let label = ""
-  if (matched == "icon") {
-    label = "Icon"
-  } else if (matched == "apple-touch-icon") {
-    label = "Apple Touch Icon"
+function parseIcon(link, matched, i18n) {
+  const matches = {
+    icon: i18n.getMessage("linksCategoryIconsIcon"),
+    "apple-touch-icon": i18n.getMessage("linksCategoryIconsAppleTouchIcon"),
   }
 
-  return ["Icon", [label, link.href]]
+  return [i18n.getMessage("linksCategoryIcons"), [matches[matched], link.href]]
 }
 
 /**
@@ -127,15 +133,15 @@ function parseIcon(link, matched) {
  * @param {string} matched - The rel that matched
  * @returns {[string, [string, string]]}
  */
-function parseMisc(link, matched) {
+function parseMisc(link, matched, i18n) {
   let match = {
-    canonical: "Canonical",
-    manifest: "Manifest",
-    license: "License",
-    sitemap: "Sitemap",
+    canonical: i18n.getMessage("linksCategoryMiscCanonical"),
+    manifest: i18n.getMessage("linksCategoryMiscManifest"),
+    license: i18n.getMessage("linksCategoryMiscLicense"),
+    sitemap: i18n.getMessage("linksCategoryMiscSitemap"),
   }
 
-  return ["Miscellaneous", [match[matched], link.href]]
+  return [i18n.getMessage("linksCategoryMisc"), [match[matched], link.href]]
 }
 
 /**

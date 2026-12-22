@@ -33,6 +33,58 @@
     "message": "Aucune entitée trouvée"
   },
 
+  "links": {
+    "message": "liens"
+  },
+  "linksCategoryLanguages": {
+    "message": "Langues"
+  },
+  "linksCategoryFeeds": {
+    "message": "Flux"
+  },
+  "linksCategoryMe": {
+    "message": "Moi"
+  },
+  "linksCategoryDirections": {
+    "message": "Directions"
+  },
+  "linksCategoryDirectionsPrev": {
+    "message": "Précédent"
+  },
+  "linksCategoryDirectionsNext": {
+    "message": "Suivant"
+  },
+  "linksCategoryDirectionsFirst": {
+    "message": "Premier"
+  },
+  "linksCategoryDirectionsLast": {
+    "message": "Dernier"
+  },
+  "linksCategoryIcons": {
+    "message": "Icones"
+  },
+  "linksCategoryIconsIcon": {
+    "message": "Icone"
+  },
+  "linksCategoryIconsAppleTouchIcon": {
+    "message": "Icone Apple Touch"
+  },
+  "linksCategoryMisc": {
+    "message": "Autres"
+  },
+  "linksCategoryMiscCanonical": {
+    "message": "Canonical"
+  },
+  "linksCategoryMiscManifest": {
+    "message": "Manifeste"
+  },
+  "linksCategoryMiscLicense": {
+    "message": "Licence"
+  },
+  "linksCategoryMiscSitemap": {
+    "message": "Sitemap"
+  },
+
   "opengraph": {
     "message": "opengraph"
   },
