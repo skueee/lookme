@@ -16,6 +16,8 @@ Lookme is a browser extension that shows you infos about the current page, like 
 
 > [!WARNING]
 > Firefox asks for each extension to be signed by them, and this process can take multiple days. Because of that, it might take more time to get the latest changes
+>
+> The latest release is available for now, I'll update this if it isn't
 
 1. Go to [the extension page](https://addons.mozilla.org/en-US/firefox/addon/lookme/)
 2. Click "Add to Firefox"
