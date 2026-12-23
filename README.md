@@ -2,13 +2,16 @@
 
 Lookme is a browser extension that shows you infos about the current page, like the RDAP infos or Hcard!
 
+![A screenshot of the extension's RDAP tab](.github/assets/readme-image-1.jpg)
+
 ### Features
 
 - Show the representative hcard
 - Show the opengraph infos
 - Show RDAP registrar infos
-- Show each rel=me link
+- Show special links
 - Send webmentions
+- Mobile layout
 
 ### Installing
 
@@ -31,3 +34,5 @@ Lookme is a browser extension that shows you infos about the current page, like 
 4. Enable the developper mode (if not already enabled)
 5. Click on "load unpacked extension", then select the folder you just created
 6. This should be it!
+
+![A screenshot of the extension's links tab](.github/assets/readme-image-2.jpg)
