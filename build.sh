@@ -12,7 +12,7 @@ rsync -a \
   ./ temp/
 
 cd temp
-rm -rf .github .zed tests cspell.json eslint.config.js package-lock.json vitest.config.js build.sh
+rm -rf .github .zed tests cspell.json eslint.config.js package-lock.json vitest.config.js build.sh CONTRIBUTING.md
 
 npm run build
 
