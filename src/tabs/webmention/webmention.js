@@ -1,4 +1,4 @@
-import { resolve } from "../../lib/resolve";
+import { resolve } from "../../lib/resolve.js";
 
 /**
  * "Initialize" the tab: load and show the data
