@@ -1,3 +1,5 @@
+import { resolve } from "../../lib/resolve.js";
+
 /**
  * "Initialize" the tab: load and show the data
  *
@@ -34,15 +36,6 @@ function parseHCards(pageData) {
   ].map((el) => parseHCardElement(el, pageData.url));
 }
 
-function resolveUrl(raw, baseUrl) {
-  if (!raw || !baseUrl) return raw || null;
-  try {
-    return new URL(raw, baseUrl).href;
-  } catch {
-    return raw;
-  }
-}
-
 function getPropValue(el, prefix, baseUrl) {
   if (prefix === "u") {
     const raw =
@@ -50,7 +43,7 @@ function getPropValue(el, prefix, baseUrl) {
       el.getAttribute("src") ||
       el.getAttribute("data") ||
       el.textContent?.trim();
-    return resolveUrl(raw, baseUrl);
+    return resolve(raw, baseUrl);
   }
 
   if (prefix === "dt") {
@@ -124,11 +117,11 @@ function parseHCardElement(cardEl, baseUrl) {
 
   if (!dict.url) {
     if (cardEl.tagName === "A" && cardEl.getAttribute("href")) {
-      pushVal("url", resolveUrl(cardEl.getAttribute("href"), baseUrl));
+      pushVal("url", resolve(cardEl.getAttribute("href"), baseUrl));
     } else if (cardEl.children.length === 1) {
       const onlyChild = cardEl.firstElementChild;
       if (onlyChild?.tagName === "A" && onlyChild.getAttribute("href")) {
-        pushVal("url", resolveUrl(onlyChild.getAttribute("href"), baseUrl));
+        pushVal("url", resolve(onlyChild.getAttribute("href"), baseUrl));
       }
     }
   }
@@ -145,11 +138,9 @@ function parseHCardElement(cardEl, baseUrl) {
  */
 function selectRepresentativeCard(cards, url) {
   if (!cards.length) return null;
-  const targetUrl = resolveUrl(url, url);
+  const targetUrl = resolve(url, url);
   const toUrlList = (val) =>
-    (Array.isArray(val) ? val : val ? [val] : []).map((u) =>
-      resolveUrl(u, url),
-    );
+    (Array.isArray(val) ? val : val ? [val] : []).map((u) => resolve(u, url));
 
   const getCardUrls = (card) => [
     ...toUrlList(card.url),

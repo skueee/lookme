@@ -1,3 +1,5 @@
+import { resolve } from "../../lib/resolve.js";
+
 /**
  * "Initialize" the tab: load and show the data
  *
@@ -57,7 +59,12 @@ function parseLinks(pageData, i18n) {
       if (!Object.hasOwn(compatibleRels, rels[j])) continue;
 
       /** @type {[string, [string, string]] | undefined} */
-      const returned = compatibleRels[rels[j]](links[i], rels[j], i18n);
+      const returned = compatibleRels[rels[j]](
+        links[i],
+        rels[j],
+        i18n,
+        pageData.url,
+      );
       if (returned == undefined) continue;
       (result[returned[0]] ??= []).push(returned[1]);
     }
@@ -71,9 +78,10 @@ function parseLinks(pageData, i18n) {
  *
  * @param {HTMLLinkElement | HTMLAnchorElement} link
  * @param {string} _matched - The rel that matched
+ * @param {string} baseUrl - The URL of the current page (for resolving)
  * @returns {[string, [string, string]]}
  */
-function parseAlternate(link, _matched, i18n) {
+function parseAlternate(link, _matched, i18n, baseUrl) {
   const feeds = [
     "application/rss+xml",
     "application/atom+xml",
@@ -83,12 +91,12 @@ function parseAlternate(link, _matched, i18n) {
   if (link.hreflang) {
     return [
       i18n.getMessage("linksCategoryLanguages"),
-      [link.hreflang, link.href],
+      [link.hreflang, resolve(link.getAttribute("href"), baseUrl)],
     ];
   } else if (link.type && feeds.includes(link.type.toLowerCase())) {
     return [
       i18n.getMessage("linksCategoryFeeds"),
-      [link.type.toLowerCase(), link.href],
+      [link.type.toLowerCase(), resolve(link.getAttribute("href"), baseUrl)],
     ];
   }
 
@@ -100,10 +108,14 @@ function parseAlternate(link, _matched, i18n) {
  *
  * @param {HTMLLinkElement | HTMLAnchorElement} link
  * @param {string} _matched - The rel that matched
+ * @param {string} baseUrl - The URL of the current page (for resolving)
  * @returns {[string, [string, string]]}
  */
-function parseMe(link, _matched, i18n) {
-  return [i18n.getMessage("linksCategoryMe"), [link.textContent, link.href]];
+function parseMe(link, _matched, i18n, baseUrl) {
+  return [
+    i18n.getMessage("linksCategoryMe"),
+    [link.textContent, resolve(link.getAttribute("href"), baseUrl)],
+  ];
 }
 
 /**
@@ -111,9 +123,10 @@ function parseMe(link, _matched, i18n) {
  *
  * @param {HTMLLinkElement | HTMLAnchorElement} link
  * @param {string} matched - The rel that matched
+ * @param {string} baseUrl - The URL of the current page (for resolving)
  * @returns {[string, [string, string]]}
  */
-function parseDirection(link, matched, i18n) {
+function parseDirection(link, matched, i18n, baseUrl) {
   const matches = {
     prev: i18n.getMessage("linksCategoryDirectionsPrev"),
     next: i18n.getMessage("linksCategoryDirectionsNext"),
@@ -123,7 +136,7 @@ function parseDirection(link, matched, i18n) {
 
   return [
     i18n.getMessage("linksCategoryDirections"),
-    [matches[matched], link.href],
+    [matches[matched], resolve(link.getAttribute("href"), baseUrl)],
   ];
 }
 
@@ -132,15 +145,19 @@ function parseDirection(link, matched, i18n) {
  *
  * @param {HTMLLinkElement | HTMLAnchorElement} link
  * @param {string} matched - The rel that matched
+ * @param {string} baseUrl - The URL of the current page (for resolving)
  * @returns {[string, [string, string]]}
  */
-function parseIcon(link, matched, i18n) {
+function parseIcon(link, matched, i18n, baseUrl) {
   const matches = {
     icon: i18n.getMessage("linksCategoryIconsIcon"),
     "apple-touch-icon": i18n.getMessage("linksCategoryIconsAppleTouchIcon"),
   };
 
-  return [i18n.getMessage("linksCategoryIcons"), [matches[matched], link.href]];
+  return [
+    i18n.getMessage("linksCategoryIcons"),
+    [matches[matched], resolve(link.getAttribute("href"), baseUrl)],
+  ];
 }
 
 /**
@@ -148,9 +165,10 @@ function parseIcon(link, matched, i18n) {
  *
  * @param {HTMLLinkElement | HTMLAnchorElement} link
  * @param {string} matched - The rel that matched
+ * @param {string} baseUrl - The URL of the current page (for resolving)
  * @returns {[string, [string, string]]}
  */
-function parseMisc(link, matched, i18n) {
+function parseMisc(link, matched, i18n, baseUrl) {
   let match = {
     canonical: i18n.getMessage("linksCategoryMiscCanonical"),
     manifest: i18n.getMessage("linksCategoryMiscManifest"),
@@ -158,13 +176,17 @@ function parseMisc(link, matched, i18n) {
     sitemap: i18n.getMessage("linksCategoryMiscSitemap"),
   };
 
-  return [i18n.getMessage("linksCategoryMisc"), [match[matched], link.href]];
+  return [
+    i18n.getMessage("linksCategoryMisc"),
+    [match[matched], resolve(link.getAttribute("href"), baseUrl)],
+  ];
 }
 
 /**
  * Creates the HTML to render
  *
  * @param {Record<string, [string, string][]>} links
+ * @param {string} baseUrl - The url of the page
  * @returns {string}
  */
 function createHtml(links) {
@@ -173,7 +195,7 @@ function createHtml(links) {
       const itemsHtml = entries
         .map(
           ([key, value]) =>
-            `<li class="text-regular"><span class="text-bold">${key}: </span><a href="${value}">${value}</a></li>`,
+            `<li class="text-regular"><span class="text-bold">${key}: </span><a href="${value}">${resolve(value)}</a></li>`,
         )
         .join("");
 

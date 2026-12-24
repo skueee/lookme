@@ -1,3 +1,5 @@
+import { resolve } from "../../lib/resolve";
+
 /**
  * "Initialize" the tab: load and show the data
  *
@@ -46,7 +48,14 @@ function findWebmentionUrl(pageData) {
   const doc = new DOMParser().parseFromString(pageData.html, "text/html");
 
   const links = [...doc.querySelectorAll("link"), ...doc.querySelectorAll("a")];
-  return links.filter((link) => link.relList.contains("webmention"))?.[0]?.href;
+  const link = links
+    .filter((link) => link.relList.contains("webmention"))?.[0]
+    ?.getAttribute("href");
+
+  if (!link) {
+    return null;
+  }
+  return resolve(link, pageData.url);
 }
 
 /**
