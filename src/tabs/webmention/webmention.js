@@ -48,12 +48,14 @@ function findWebmentionUrl(pageData) {
   const doc = new DOMParser().parseFromString(pageData.html, "text/html");
 
   const links = [...doc.querySelectorAll("link"), ...doc.querySelectorAll("a")];
-  const link = links.filter((link) => link.relList.contains("webmention"))?.[0]?.getAttribute("href")
+  const link = links
+    .filter((link) => link.relList.contains("webmention"))?.[0]
+    ?.getAttribute("href");
 
   if (!link) {
-    return null
+    return null;
   }
-  return resolve(link,pageData.url)
+  return resolve(link, pageData.url);
 }
 
 /**
