@@ -1,6 +1,8 @@
 const extAPI = globalThis.browser || globalThis.chrome;
 const i18n = extAPI.i18n;
 
+let loadId = 0;
+
 document.addEventListener("DOMContentLoaded", async () => {
   const container = document.getElementById("content-container");
   const tabButtons = document.querySelectorAll(".tab-btn");
@@ -13,11 +15,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   /** Loads a tab on click and calls it's init function */
   async function loadTab(tabName) {
+    const id = ++loadId;
     try {
-      const htmlPath = `src/tabs/${tabName}/${tabName}.html`;
-      const jsPath = `src/tabs/${tabName}/${tabName}.js`;
-
-      const url = extAPI.runtime.getURL(htmlPath);
+      const url = extAPI.runtime.getURL(`src/tabs/${tabName}/${tabName}.html`);
 
       const response = await fetch(url);
 
@@ -27,11 +27,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const html = await response.text();
 
-      container.innerHTML = localizeTab(html); // Takes the html and localizes it before showing it
+      const view = document.createElement("div");
+      view.innerHTML = localizeTab(html);
+      container.replaceChildren(view);
 
-      const tabModule = await import(extAPI.runtime.getURL(jsPath));
+      const tabModule = await import(
+        extAPI.runtime.getURL(`src/tabs/${tabName}/${tabName}.js`)
+      );
+      if (id !== loadId) return;
 
-      tabModule.init?.(container, pageData, i18n); // Calls the tab logic thing
+      await tabModule.init?.(view, pageData, i18n);
     } catch (error) {
       console.error(error);
       container.innerHTML = `<p>${error.name}: ${error.message}</p>`;
