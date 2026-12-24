@@ -1,4 +1,4 @@
-import { resolve } from '../../lib/resolve.js'
+import { resolve } from "../../lib/resolve.js";
 
 /**
  * "Initialize" the tab: load and show the data
@@ -59,7 +59,12 @@ function parseLinks(pageData, i18n) {
       if (!Object.hasOwn(compatibleRels, rels[j])) continue;
 
       /** @type {[string, [string, string]] | undefined} */
-      const returned = compatibleRels[rels[j]](links[i], rels[j], i18n, pageData.url);
+      const returned = compatibleRels[rels[j]](
+        links[i],
+        rels[j],
+        i18n,
+        pageData.url,
+      );
       if (returned == undefined) continue;
       (result[returned[0]] ??= []).push(returned[1]);
     }
@@ -107,7 +112,10 @@ function parseAlternate(link, _matched, i18n, baseUrl) {
  * @returns {[string, [string, string]]}
  */
 function parseMe(link, _matched, i18n, baseUrl) {
-  return [i18n.getMessage("linksCategoryMe"), [link.textContent, resolve(link.getAttribute("href"), baseUrl)]];
+  return [
+    i18n.getMessage("linksCategoryMe"),
+    [link.textContent, resolve(link.getAttribute("href"), baseUrl)],
+  ];
 }
 
 /**
@@ -146,7 +154,10 @@ function parseIcon(link, matched, i18n, baseUrl) {
     "apple-touch-icon": i18n.getMessage("linksCategoryIconsAppleTouchIcon"),
   };
 
-  return [i18n.getMessage("linksCategoryIcons"), [matches[matched], resolve(link.getAttribute("href"), baseUrl)]];
+  return [
+    i18n.getMessage("linksCategoryIcons"),
+    [matches[matched], resolve(link.getAttribute("href"), baseUrl)],
+  ];
 }
 
 /**
@@ -165,7 +176,10 @@ function parseMisc(link, matched, i18n, baseUrl) {
     sitemap: i18n.getMessage("linksCategoryMiscSitemap"),
   };
 
-  return [i18n.getMessage("linksCategoryMisc"), [match[matched], resolve(link.getAttribute("href"), baseUrl)]];
+  return [
+    i18n.getMessage("linksCategoryMisc"),
+    [match[matched], resolve(link.getAttribute("href"), baseUrl)],
+  ];
 }
 
 /**

@@ -1,4 +1,4 @@
-import { resolve } from '../../lib/resolve.js'
+import { resolve } from "../../lib/resolve.js";
 
 /**
  * "Initialize" the tab: load and show the data
@@ -140,9 +140,7 @@ function selectRepresentativeCard(cards, url) {
   if (!cards.length) return null;
   const targetUrl = resolve(url, url);
   const toUrlList = (val) =>
-    (Array.isArray(val) ? val : val ? [val] : []).map((u) =>
-      resolve(u, url),
-    );
+    (Array.isArray(val) ? val : val ? [val] : []).map((u) => resolve(u, url));
 
   const getCardUrls = (card) => [
     ...toUrlList(card.url),
