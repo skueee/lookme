@@ -12,7 +12,6 @@ export async function init(container, pageData, i18n) {
   let html = "";
 
   const links = parseLinks(pageData, i18n);
-  console.log(links.Icones[0])
   if (Object.keys(links).length < 1) {
     html = `<p class="text-bold">${i18n.getMessage("linksNotFound")}</p>`;
   } else {
